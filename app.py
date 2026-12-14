@@ -11,7 +11,7 @@ ROOT = Path(__file__).parent
 WEIGHTS = ROOT / "best.pt"
 SAMPLE_DIR = ROOT / "sample_images"
 DEFAULT_CONF = 0.423      # best overall F1 on the valid split
-IMG_SIZE = 640            # size used in training and evaluation
+IMG_SIZES = [640, 960, 1280]  # 640 is the size used in training and evaluation
 MAX_SIDE = 1280           # shrink big photos before inference to save memory
 MAX_UPLOAD_MB = 25
 
@@ -56,6 +56,13 @@ with st.sidebar:
         help="0.423 gave the best overall F1 on the validation split. "
         "Lower values find more vehicles but add more false detections.",
     )
+    imgsz = st.selectbox(
+        "Detection size (pixels)",
+        IMG_SIZES,
+        index=0,
+        help="The model was trained and tested at 640. Larger sizes can pick up smaller, "
+        "more distant vehicles but run slower, and their accuracy was not measured.",
+    )
 
 upload = st.file_uploader("Upload a photo", type=["jpg", "jpeg", "png"])
 
@@ -89,7 +96,7 @@ else:
 
     with st.spinner("Detecting vehicles..."):
         t0 = time.perf_counter()
-        result = model.predict(image, conf=conf, imgsz=IMG_SIZE, verbose=False)[0]
+        result = model.predict(image, conf=conf, imgsz=imgsz, verbose=False)[0]
         elapsed = time.perf_counter() - t0
 
     annotated = result.plot()[..., ::-1]  # BGR to RGB

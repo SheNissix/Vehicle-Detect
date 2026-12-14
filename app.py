@@ -156,14 +156,6 @@ def show_reliability(kept_confs, kept_boxes, sel_confs, conf, shape):
         st.error("Reliability check: several warning signs. Treat the counts as rough.")
     for f in flags:
         st.markdown(f"- {f}")
-    with st.expander("How this check works"):
-        st.write(
-            "It looks only at the detections shown: how many there are, how confident they are, "
-            "how much the boxes overlap, how small they are, and how much the count changes when "
-            "the threshold moves. The cutoffs are rough guesses and have not been calibrated against "
-            "manual counts. A vehicle the model missed cannot be seen by this check, so a clean result "
-            "is not a guarantee."
-        )
     return level
 
 

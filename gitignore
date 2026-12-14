@@ -1,0 +1,12 @@
+__pycache__/
+*.pyc
+.env
+.streamlit/secrets.toml
+runs/
+vd_clean/
+vd_split/
+Vehicle-Detection-*/
+eda/
+audit/
+*.zip
+*.ipynb_checkpoints/

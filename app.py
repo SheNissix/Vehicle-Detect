@@ -200,7 +200,13 @@ def main():
             help="0.423 gave the best overall F1 on the validation split. "
             "Lower values find more vehicles but add more false detections.",
         )
-        selected = st.multiselect("Show classes", class_names, default=class_names)
+        picked_classes = st.multiselect(
+            "Only show these classes",
+            class_names,
+            default=[],
+            placeholder="All classes",
+        )
+        selected = picked_classes or class_names  # empty means no filter
         imgsz = st.selectbox(
             "Detection size (pixels)",
             IMG_SIZES,

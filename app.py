@@ -5,6 +5,14 @@ from pathlib import Path
 import pandas as pd
 import streamlit as st
 from PIL import Image, ImageOps
+from pillow_heif import register_heif_opener
+from ultralytics import YOLO
+
+register_heif_opener()  # lets PIL open .heic/.heif files
+
+import pandas as pd
+import streamlit as st
+from PIL import Image, ImageOps
 from ultralytics import YOLO
 
 ROOT = Path(__file__).parent
@@ -64,7 +72,10 @@ with st.sidebar:
         "more distant vehicles but run slower, and their accuracy was not measured.",
     )
 
-upload = st.file_uploader("Upload a photo", type=["jpg", "jpeg", "png"])
+upload = st.file_uploader(
+    "Upload a photo",
+    type=["jpg", "jpeg", "png", "webp", "heic", "heif"],
+)
 
 samples = sorted(p for p in SAMPLE_DIR.glob("*") if p.suffix.lower() in {".jpg", ".jpeg", ".png"}) if SAMPLE_DIR.exists() else []
 sample_choice = None
